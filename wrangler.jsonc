@@ -1,0 +1,9 @@
+
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "technology-insights",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "."
+  }
+}
