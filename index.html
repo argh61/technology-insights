@@ -1,61 +1,205 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Technology Insights — Ideas and perspectives on emerging technologies, cybersecurity, and digital transformation.">
-  <title>Technology Insights</title>
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="Technology Insights — perspectives on emerging technologies, cybersecurity, AI, digital trust and smart industry.">
+  <title>Technology Insights | Exploring Technology. Shaping Tomorrow.</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #17233c;
-      line-height: 1.7;
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+    :root {
+      --ink:#14213d; --muted:#61708a; --blue:#2563eb; --cyan:#0ea5b7;
+      --line:#e5eaf2; --paper:#ffffff; --bg:#f6f8fc; --soft:#edf3ff;
+      --shadow:0 18px 55px rgba(25,45,85,.08); --radius:22px;
     }
-    header {
-      padding: 24px 8%;
-      background: white;
-      border-bottom: 1px solid #e5eaf2;
-    }
-    .brand { font-size: 22px; font-weight: 700; }
-    main {
-      max-width: 900px;
-      margin: 90px auto;
-      padding: 0 24px;
-      text-align: center;
-    }
-    h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.2; }
-    .accent { color: #2563eb; }
-    .intro { font-size: 19px; color: #58657a; }
-    .tagline { margin-top: 36px; font-weight: 600; }
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #7b8799;
-    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.65}
+    body[dir="rtl"]{font-family:Vazirmatn,Tahoma,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;font-size:1.12rem;white-space:nowrap}
+    .brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0ea5b7);display:grid;place-items:center;color:white;font-size:18px;box-shadow:0 8px 20px #2563eb33}
+    .navlinks{display:flex;align-items:center;gap:23px;color:#52617a;font-size:.88rem;font-weight:600}
+    .navlinks a:hover{color:var(--blue)}
+    .actions{display:flex;align-items:center;gap:10px}
+    .lang{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+    .menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:12px;padding:8px 11px;cursor:pointer}
+    .hero{padding:88px 0 70px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:2px;background:var(--cyan)}
+    h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.08;letter-spacing:-.065em;margin:20px 0 22px;max-width:720px}
+    body[dir="rtl"] h1{letter-spacing:0;line-height:1.35}
+    .gradient{background:linear-gradient(100deg,#2563eb,#0ea5b7);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:1.13rem;color:var(--muted);max-width:610px;margin:0}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:13px;font-weight:700;font-size:.92rem;transition:.2s;cursor:pointer}
+    .btn-primary{background:var(--blue);color:white;box-shadow:0 10px 24px #2563eb33}
+    .btn-primary:hover{transform:translateY(-2px);background:#1d4ed8}
+    .btn-secondary{background:white;border:1px solid var(--line);color:var(--ink)}
+    .btn-secondary:hover{border-color:#b8c8e5;transform:translateY(-2px)}
+    .visual{min-height:390px;position:relative;display:grid;place-items:center}
+    .orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#d9f5ff 0,#bcd8ff 28%,#7da9f4 52%,#315cc1 78%,#1e3a8a 100%);box-shadow:inset -22px -24px 55px #122b6b55,0 35px 70px #315cc133;position:relative}
+    .orb:before,.orb:after{content:"";position:absolute;border:1px solid #4d7ddc55;border-radius:50%;inset:-27px;transform:rotate(-25deg) scaleY(.35)}
+    .orb:after{inset:-58px;transform:rotate(30deg) scaleY(.35)}
+    .orbit-card{position:absolute;background:#fff;border:1px solid #e8edf6;border-radius:16px;padding:13px 16px;box-shadow:var(--shadow);font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:10px}
+    .orbit-card small{display:block;color:var(--muted);font-weight:500;font-size:.7rem}
+    .orbit-card.one{top:42px;right:0}.orbit-card.two{bottom:55px;left:0}.orbit-card.three{bottom:4px;right:35px}
+    body[dir="rtl"] .orbit-card.one{right:auto;left:0} body[dir="rtl"] .orbit-card.two{left:auto;right:0}
+    .mini-icon{width:34px;height:34px;display:grid;place-items:center;background:var(--soft);color:var(--blue);border-radius:10px;font-size:17px}
+    section{padding:68px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:27px}
+    .kicker{font-size:.76rem;font-weight:800;letter-spacing:.13em;color:var(--cyan);text-transform:uppercase}
+    h2{font-size:clamp(1.8rem,3.5vw,2.65rem);line-height:1.2;letter-spacing:-.04em;margin:8px 0 0}
+    body[dir="rtl"] h2{letter-spacing:0;line-height:1.5}
+    .section-desc{max-width:470px;color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 8px 30px rgba(25,45,85,.035);transition:.22s}
+    .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d2def2}
+    .card-icon{width:48px;height:48px;border-radius:15px;background:var(--soft);display:grid;place-items:center;color:var(--blue);font-size:22px;margin-bottom:19px}
+    .card h3{font-size:1.12rem;margin:0 0 9px}
+    .card p{color:var(--muted);font-size:.91rem;margin:0 0 18px}
+    .card a{color:var(--blue);font-size:.85rem;font-weight:800}
+    .feature{background:#101f3b;color:white;border-radius:30px;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;overflow:hidden;position:relative}
+    .feature:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#2563eb33;filter:blur(3px);right:-120px;top:-170px}
+    body[dir="rtl"] .feature:after{right:auto;left:-120px}
+    .feature>*{position:relative;z-index:1}
+    .feature .kicker{color:#71d9e7}
+    .feature h2{max-width:500px}
+    .feature p{color:#c1cce0;max-width:520px}
+    .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .feature-item{border:1px solid #ffffff24;background:#ffffff0b;border-radius:14px;padding:16px;font-size:.88rem;color:#e5edfb}
+    .feature-item span{display:block;color:#77d9e8;font-size:1.15rem;margin-bottom:7px}
+    .presentation{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:27px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .presentation p{color:var(--muted);margin:6px 0 0}
+    .pill{display:inline-block;background:#edf3ff;color:#2456b4;border-radius:999px;padding:5px 10px;font-size:.72rem;font-weight:800;margin-bottom:10px}
+    .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start}
+    .about-mark{border-radius:24px;min-height:210px;background:linear-gradient(145deg,#dcecff,#e7fbfa);display:grid;place-items:center;color:#2563eb;font-size:4rem;font-weight:800}
+    .about-copy{color:var(--muted);font-size:1rem;margin-top:0}
+    .contact{background:#eaf1ff;border-radius:25px;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .contact p{margin:6px 0 0;color:var(--muted)}
+    footer{padding:32px 0 42px;color:#7a879c;font-size:.82rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:23px}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:15px}.visual{min-height:320px}.cards{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.about-mark{min-height:150px}}
+    @media(max-width:620px){.container{width:min(100% - 30px,1120px)}.nav{min-height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:white;padding:18px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.hero{padding:58px 0 35px}.visual{min-height:270px}.orb{width:220px}.orbit-card{font-size:.72rem;padding:9px 11px}.orbit-card.one{top:15px}.orbit-card.two{bottom:35px}.orbit-card.three{bottom:0}.cards{grid-template-columns:1fr}.section-head{display:block}.section-desc{margin-top:12px}.feature{padding:28px 22px}.feature-list{grid-template-columns:1fr 1fr}.presentation,.contact{align-items:flex-start;flex-direction:column}.footer-inner{flex-direction:column}}
+    [hidden]{display:none!important}
   </style>
 </head>
-<body>
-  <header>
-    <div class="brand">Technology Insights</div>
+<body dir="ltr">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Technology Insights home"><span class="brand-mark">T</span><span>Technology Insights</span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#explore" data-en="Explore" data-fa="موضوعات">Explore</a>
+        <a href="#perspectives" data-en="Perspectives" data-fa="دیدگاه‌ها">Perspectives</a>
+        <a href="#presentations" data-en="Presentations" data-fa="ارائه‌ها">Presentations</a>
+        <a href="#about" data-en="About" data-fa="درباره">About</a>
+      </nav>
+      <div class="actions">
+        <button class="lang" id="langToggle" type="button" aria-label="Switch language">فارسی</button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation">☰</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <h1>Exploring Technology.<br><span class="accent">Shaping Tomorrow.</span></h1>
-    <p class="intro">
-      A personal space for sharing ideas, presentations,
-      and perspectives on emerging technologies.
-    </p>
-    <p class="tagline">
-      Technology · Cybersecurity · AI · Digital Transformation
-    </p>
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-en="A personal technology journal" data-fa="رسانه شخصی فناوری">A personal technology journal</div>
+          <h1 data-en-html="Exploring Technology.<br><span class='gradient'>Shaping Tomorrow.</span>" data-fa-html="کاوش در فناوری؛<br><span class='gradient'>نگاه به آینده.</span>">Exploring Technology.<br><span class="gradient">Shaping Tomorrow.</span></h1>
+          <p class="lead" data-en="Ideas, perspectives and presentations on the technologies transforming industries, organizations and everyday life." data-fa="ایده‌ها، دیدگاه‌ها و ارائه‌هایی درباره فناوری‌هایی که صنایع، سازمان‌ها و زندگی روزمره را متحول می‌کنند.">Ideas, perspectives and presentations on the technologies transforming industries, organizations and everyday life.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#explore" data-en="Explore topics →" data-fa="مشاهده موضوعات ←">Explore topics →</a>
+            <a class="btn btn-secondary" href="#presentations" data-en="View presentations" data-fa="مشاهده ارائه‌ها">View presentations</a>
+          </div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="orb"></div>
+          <div class="orbit-card one"><span class="mini-icon">✦</span><span data-en="Emerging tech" data-fa="فناوری‌های نوظهور">Emerging tech</span></div>
+          <div class="orbit-card two"><span class="mini-icon">⌘</span><span data-en="Digital trust" data-fa="اعتماد دیجیتال">Digital trust</span></div>
+          <div class="orbit-card three"><span class="mini-icon">◉</span><span data-en="AI & intelligence" data-fa="هوش مصنوعی">AI & intelligence</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker" data-en="Explore the landscape" data-fa="کاوش در چشم‌انداز فناوری">Explore the landscape</div><h2 data-en="Technology topics" data-fa="حوزه‌های فناوری">Technology topics</h2></div>
+          <p class="section-desc" data-en="A growing collection of themes, research notes and practical perspectives across the technology landscape." data-fa="مجموعه‌ای در حال توسعه از موضوعات، یادداشت‌های پژوهشی و دیدگاه‌های کاربردی در گستره فناوری.">A growing collection of themes, research notes and practical perspectives across the technology landscape.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">◈</div><h3 data-en="Cybersecurity & Digital Trust" data-fa="امنیت سایبری و اعتماد دیجیتال">Cybersecurity & Digital Trust</h3><p data-en="Cyber resilience, security architecture, digital trust and the evolving cyber risk landscape." data-fa="تاب‌آوری سایبری، معماری امنیت، اعتماد دیجیتال و چشم‌انداز در حال تحول ریسک‌های سایبری.">Cyber resilience, security architecture, digital trust and the evolving cyber risk landscape.</p><a href="#perspectives" data-en="Explore perspective →" data-fa="مشاهده دیدگاه‌ها ←">Explore perspective →</a></article>
+          <article class="card"><div class="card-icon">✧</div><h3 data-en="AI & Emerging Technologies" data-fa="هوش مصنوعی و فناوری‌های نوظهور">AI & Emerging Technologies</h3><p data-en="Artificial intelligence, advanced computing and technologies shaping new possibilities." data-fa="هوش مصنوعی، رایانش پیشرفته و فناوری‌هایی که افق‌های تازه‌ای ایجاد می‌کنند.">Artificial intelligence, advanced computing and technologies shaping new possibilities.</p><a href="#perspectives" data-en="Explore perspective →" data-fa="مشاهده دیدگاه‌ها ←">Explore perspective →</a></article>
+          <article class="card"><div class="card-icon">⌁</div><h3 data-en="Smart Industry & IoT" data-fa="صنعت هوشمند و اینترنت اشیا">Smart Industry & IoT</h3><p data-en="Connected operations, industrial IoT and cyber-physical systems for smarter environments." data-fa="عملیات متصل، اینترنت اشیای صنعتی و سامانه‌های سایبرفیزیکی برای محیط‌های هوشمندتر.">Connected operations, industrial IoT and cyber-physical systems for smarter environments.</p><a href="#perspectives" data-en="Explore perspective →" data-fa="مشاهده دیدگاه‌ها ←">Explore perspective →</a></article>
+          <article class="card"><div class="card-icon">⌘</div><h3 data-en="Digital Transformation" data-fa="تحول دیجیتال">Digital Transformation</h3><p data-en="From connectivity to platforms: business models, operating models and digital ecosystems." data-fa="از اتصال تا پلتفرم‌ها؛ مدل‌های کسب‌وکار، مدل‌های عملیاتی و زیست‌بوم‌های دیجیتال.">From connectivity to platforms: business models, operating models and digital ecosystems.</p><a href="#perspectives" data-en="Explore perspective →" data-fa="مشاهده دیدگاه‌ها ←">Explore perspective →</a></article>
+          <article class="card"><div class="card-icon">◎</div><h3 data-en="Telecom & Future Networks" data-fa="مخابرات و شبکه‌های آینده">Telecom & Future Networks</h3><p data-en="5G evolution, 6G research, cloud-native networks and open network architectures." data-fa="تکامل 5G، پژوهش‌های 6G، شبکه‌های بومی ابر و معماری‌های باز شبکه.">5G evolution, 6G research, cloud-native networks and open network architectures.</p><a href="#perspectives" data-en="Explore perspective →" data-fa="مشاهده دیدگاه‌ها ←">Explore perspective →</a></article>
+          <article class="card"><div class="card-icon">↗</div><h3 data-en="Innovation & Foresight" data-fa="نوآوری و آینده‌پژوهی">Innovation & Foresight</h3><p data-en="Technology scouting, strategic foresight and translating ideas into meaningful outcomes." data-fa="رصد فناوری، آینده‌پژوهی راهبردی و تبدیل ایده‌ها به دستاوردهای معنادار.">Technology scouting, strategic foresight and translating ideas into meaningful outcomes.</p><a href="#perspectives" data-en="Explore perspective →" data-fa="مشاهده دیدگاه‌ها ←">Explore perspective →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="perspectives">
+      <div class="container">
+        <div class="feature">
+          <div><div class="kicker" data-en="Featured perspective" data-fa="دیدگاه منتخب">Featured perspective</div><h2 data-en="From connectivity to digital trust" data-fa="از اتصال تا اعتماد دیجیتال">From connectivity to digital trust</h2><p data-en="As technology ecosystems become more connected and intelligent, trust and resilience become essential enablers of sustainable digital progress." data-fa="با هوشمندتر و متصل‌تر شدن زیست‌بوم‌های فناوری، اعتماد و تاب‌آوری به توانمندسازهای ضروری پیشرفت پایدار دیجیتال تبدیل می‌شوند.">As technology ecosystems become more connected and intelligent, trust and resilience become essential enablers of sustainable digital progress.</p><a class="btn btn-secondary" href="#presentations" data-en="Discover related work →" data-fa="مشاهده محتوای مرتبط ←">Discover related work →</a></div>
+          <div class="feature-list">
+            <div class="feature-item"><span>01</span><strong data-en="Resilient by design" data-fa="تاب‌آوری در طراحی">Resilient by design</strong></div>
+            <div class="feature-item"><span>02</span><strong data-en="Security as an enabler" data-fa="امنیت به‌عنوان توانمندساز">Security as an enabler</strong></div>
+            <div class="feature-item"><span>03</span><strong data-en="Responsible innovation" data-fa="نوآوری مسئولانه">Responsible innovation</strong></div>
+            <div class="feature-item"><span>04</span><strong data-en="Human-centred technology" data-fa="فناوری انسان‌محور">Human-centred technology</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="presentations">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker" data-en="Ideas into conversations" data-fa="از ایده تا گفت‌وگو">Ideas into conversations</div><h2 data-en="Presentations & publications" data-fa="ارائه‌ها و مطالب">Presentations & publications</h2></div><p class="section-desc" data-en="A curated space for slide decks, articles and selected work. New materials will be added over time." data-fa="فضایی برای ارائه‌ها، مقاله‌ها و آثار منتخب؛ محتوای جدید به‌تدریج در این بخش منتشر خواهد شد.">A curated space for slide decks, articles and selected work. New materials will be added over time.</p></div>
+        <div class="presentation"><div><span class="pill" data-en="Featured theme" data-fa="موضوع منتخب">Featured theme</span><h3 data-en="Telco to Techco Transformation" data-fa="گذار از تلکو به تک‌کو">Telco to Techco Transformation</h3><p data-en="How connectivity, platforms, AI and digital trust shape the next generation of technology companies." data-fa="چگونه اتصال، پلتفرم‌ها، هوش مصنوعی و اعتماد دیجیتال نسل آینده شرکت‌های فناوری را شکل می‌دهند.">How connectivity, platforms, AI and digital trust shape the next generation of technology companies.</p></div><a class="btn btn-secondary" href="#about" data-en="More content coming" data-fa="مطالب بیشتر به‌زودی">More content coming</a></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-mark">TI</div>
+        <div><div class="kicker" data-en="About this space" data-fa="درباره این وب‌سایت">About this space</div><h2 data-en="Curiosity, clarity and a future-focused mindset." data-fa="کنجکاوی، نگاه روشن و تمرکز بر آینده.">Curiosity, clarity and a future-focused mindset.</h2><p class="about-copy" data-en="Technology Insights is a personal professional space for exploring technology trends, sharing ideas and connecting perspectives. It brings together selected thoughts and presentations on emerging technologies, cybersecurity, artificial intelligence and digital transformation. The content and profile details will grow as this space develops." data-fa="Technology Insights فضایی حرفه‌ای و شخصی برای بررسی روندهای فناوری، به‌اشتراک‌گذاری ایده‌ها و پیوند دادن دیدگاه‌هاست. این وب‌سایت مجموعه‌ای از دیدگاه‌ها و ارائه‌های منتخب درباره فناوری‌های نوظهور، امنیت سایبری، هوش مصنوعی و تحول دیجیتال را گرد هم می‌آورد. محتوا و اطلاعات حرفه‌ای این فضا هم‌زمان با توسعه آن تکمیل خواهد شد.">Technology Insights is a personal professional space for exploring technology trends, sharing ideas and connecting perspectives. It brings together selected thoughts and presentations on emerging technologies, cybersecurity, artificial intelligence and digital transformation. The content and profile details will grow as this space develops.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container"><div class="contact"><div><div class="kicker" data-en="Stay curious" data-fa="کنجکاو بمانید">Stay curious</div><h2 data-en="The future is worth exploring." data-fa="آینده ارزش کاوش دارد.">The future is worth exploring.</h2><p data-en="More insights and presentations will be published here." data-fa="دیدگاه‌ها و ارائه‌های بیشتری در اینجا منتشر خواهد شد.">More insights and presentations will be published here.</p></div><a class="btn btn-primary" href="#home" data-en="Back to top ↑" data-fa="بازگشت به بالا ↑">Back to top ↑</a></div></div>
+    </section>
   </main>
 
-  <footer>
-    © 2026 Technology Insights
-  </footer>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Technology Insights</span><span data-en="Exploring technology. Shaping tomorrow." data-fa="کاوش در فناوری؛ نگاه به آینده.">Exploring technology. Shaping tomorrow.</span></div></footer>
+
+  <script>
+    const toggle = document.getElementById('langToggle');
+    const nav = document.getElementById('navlinks');
+    const menu = document.getElementById('menuToggle');
+    let currentLang = 'en';
+    function setLanguage(lang) {
+      currentLang = lang;
+      const fa = lang === 'fa';
+      document.documentElement.lang = lang;
+      document.body.dir = fa ? 'rtl' : 'ltr';
+      document.title = fa ? 'Technology Insights | کاوش در فناوری؛ نگاه به آینده' : 'Technology Insights | Exploring Technology. Shaping Tomorrow.';
+      document.querySelectorAll('[data-en]').forEach(el => { el.textContent = fa ? el.dataset.fa : el.dataset.en; });
+      document.querySelectorAll('[data-en-html]').forEach(el => { el.innerHTML = fa ? el.dataset.faHtml : el.dataset.enHtml; });
+      toggle.textContent = fa ? 'English' : 'فارسی';
+      toggle.setAttribute('aria-label', fa ? 'Switch to English' : 'تغییر زبان به فارسی');
+    }
+    toggle.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'fa' : 'en'));
+    menu.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
